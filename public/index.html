@@ -1,16 +1,24 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
-  <title>ShetiBook - Digital Farming Assistant</title>
-  <meta name="description" content="ShetiBook helps Indian farmers identify crop diseases, access government schemes, and connect with the farming community.">
-  <link rel="stylesheet" href="/css/styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>ShetiBook - Smart farming in your language</title>
+  <meta name="description" content="Diagnose crop diseases, explore government schemes and connect with farmers and vendors, in English, Hindi and Marathi.">
+  <link rel="stylesheet" href="/css/master.css">
 </head>
-<body>
-  <nav class="navbar">
-    <a href="/" class="nav-logo">🌱 <span>ShetiBook</span></a>
-    <button class="mobile-toggle">☰</button>
-    <div class="nav-links">
+<body class="home">
+
+  <nav class="navbar" aria-label="Main navigation">
+    <a href="/" class="nav-logo" aria-label="ShetiBook home">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg>
+      <span>ShetiBook</span>
+    </a>
+    <button class="mobile-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+      <svg class="icon-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <svg class="icon-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <div class="nav-links" id="nav-links">
       <a href="/" class="active" data-i18n="nav_home">Home</a>
       <a href="/diagnose.html" data-i18n="nav_diagnose">Diagnose</a>
       <a href="/crops.html" data-i18n="nav_crops">Crops</a>
@@ -20,61 +28,173 @@
       <a href="/dashboard.html" class="auth-only" data-i18n="nav_dashboard">Dashboard</a>
       <a href="/login.html" class="guest-only btn btn-outline btn-sm" data-i18n="nav_login">Login</a>
       <a href="/register.html" class="guest-only btn btn-primary btn-sm" data-i18n="nav_register">Register</a>
-      <button class="logout-btn auth-only btn btn-sm" style="color:var(--danger)" data-i18n="nav_logout">Logout</button>
+      <button type="button" class="logout-btn auth-only btn btn-sm" data-i18n="nav_logout">Logout</button>
       <div class="lang-switcher">
-        <button class="lang-btn" data-lang="en">EN</button>
-        <button class="lang-btn" data-lang="hi">हि</button>
-        <button class="lang-btn" data-lang="mr">मर</button>
+        <button type="button" class="lang-btn" data-lang="en">EN</button>
+        <button type="button" class="lang-btn" data-lang="hi">&#2361;&#2367;</button>
+        <button type="button" class="lang-btn" data-lang="mr">&#2350;&#2352;</button>
       </div>
     </div>
   </nav>
+  <div class="nav-backdrop" aria-hidden="true"></div>
 
-  <section class="hero">
-    <div class="hero-bg-blob"></div>
-    <div class="hero-content">
-      <h1 data-i18n="hero_title">Smart Farming Starts Here</h1>
-      <p data-i18n="hero_subtitle">Identify crop diseases, access government schemes, and connect with the farming community — all in your language.</p>
-      <div class="hero-buttons">
-        <a href="/register.html" class="btn btn-primary" data-i18n="get_started">Get Started</a>
-        <a href="/crops.html" class="btn btn-outline" data-i18n="learn_more">Learn More</a>
+  <main>
+    <section class="hp-hero">
+      <div class="hp-wrap hp-hero-grid">
+        <div>
+          <span class="hp-tag">Made for farmers across India</span>
+          <h1>Grow smarter, harvest better, in your own language.</h1>
+          <p class="lead">Photograph a sick crop and get a diagnosis, find the government schemes you can apply for, and talk to fellow farmers and trusted vendors. All in one place.</p>
+          <div class="hp-btns">
+            <a href="/register.html" class="btn btn-primary" data-cta="start">Get Started</a>
+            <a href="#features" class="btn btn-outline">Explore Features</a>
+          </div>
+          <div class="hp-checks">
+            <span>Photo-based diagnosis</span>
+            <span>English, हिन्दी, मराठी</span>
+            <span>Works on your phone</span>
+          </div>
+        </div>
+        <div class="hp-media">
+          <div class="hp-photo">
+            <!-- Add your photo at /images/home/hero-farm.jpg -->
+            <img src="/images/home/hero-farm.jpg" alt="Farmer inspecting crops in a green field" fetchpriority="high" onerror="this.remove()">
+          </div>
+          <div class="hp-note">
+            <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M12 16c-3 0-4.500-2-4.500-5 3 0 4.500 1.500 4.500 5zm0 0c0-3 1.500-5 4.500-5 0 3-1.500 5-4.500 5z"/></svg></div>
+            <div><strong>Snap a photo of the leaf</strong><small>Get a diagnosis and treatment guidance</small></div>
+          </div>
+        </div>
       </div>
-      <div class="hero-stats">
-        <div class="stat"><div class="stat-number">10,000+</div><div class="stat-label" data-i18n="stat_farmers">Farmers Helped</div></div>
-        <div class="stat"><div class="stat-number">8+</div><div class="stat-label" data-i18n="stat_crops">Crops Covered</div></div>
-        <div class="stat"><div class="stat-number">15+</div><div class="stat-label" data-i18n="stat_diseases">Diseases Listed</div></div>
-        <div class="stat"><div class="stat-number">5+</div><div class="stat-label" data-i18n="stat_schemes">Govt Schemes</div></div>
+    </section>
+
+    <section class="hp-section" id="features" style="padding-top:0">
+      <div class="hp-wrap">
+        <div class="hp-head">
+          <h2>Everything a farm needs, in one app</h2>
+          <p>From the first sign of disease to the day you sell, ShetiBook puts practical help a tap away.</p>
+        </div>
+        <div class="hp-features">
+          <a class="hp-feature wide dark" href="/diagnose.html">
+            <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M12 16c-3 0-4.500-2-4.500-5 3 0 4.500 1.500 4.500 5zm0 0c0-3 1.500-5 4.500-5 0 3-1.500 5-4.500 5z"/></svg></div>
+            <h3>Crop disease diagnosis</h3>
+            <p>Upload a photo or describe the problem by voice. Get the likely disease and what to do next.</p>
+            <span class="go">Diagnose a crop</span>
+          </a>
+          <a class="hp-feature wide" href="/crops.html">
+            <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 21v-9"/><path d="M12 12c0-4 2.500-6 7-6 0 4-2.500 6-7 6z"/><path d="M12 15c0-3-2-5-6-5 0 3.500 2 5 6 5z"/></svg></div>
+            <h3>Crop information</h3>
+            <p>Browse growing guides, seasons and common diseases for the crops you plant.</p>
+            <span class="go">Browse crops</span>
+          </a>
+          <a class="hp-feature" href="/schemes.html">
+            <div class="ico"><svg viewBox="0 0 24 24"><path d="M3 10l9-6 9 6"/><path d="M5 10v8M9.500 10v8M14.500 10v8M19 10v8M3 20h18"/></svg></div>
+            <h3>Government schemes</h3>
+            <p>Find subsidies and support programmes and see how to apply.</p>
+            <span class="go">View schemes</span>
+          </a>
+          <a class="hp-feature" href="/community.html">
+            <div class="ico"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.300 2.700-6 6-6s6 2.700 6 6"/><circle cx="17" cy="9" r="2.500"/><path d="M16.500 14c2.800 0 5 2.200 5 5"/></svg></div>
+            <h3>Farming community</h3>
+            <p>Ask questions, share what works and learn from farmers near you.</p>
+            <span class="go">Join the community</span>
+          </a>
+          <a class="hp-feature" href="/vendors.html">
+            <div class="ico"><svg viewBox="0 0 24 24"><path d="M3 6h11v10H3zM14 9h4l3 3v4h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></div>
+            <h3>Vendor discovery</h3>
+            <p>Find sellers of seeds, fertiliser, equipment and more.</p>
+            <span class="go">Find vendors</span>
+          </a>
+        </div>
       </div>
+    </section>
+
+    <section class="hp-section hp-how" id="how-it-works">
+      <div class="hp-wrap">
+        <div class="hp-head">
+          <h2>How ShetiBook works</h2>
+          <p>Four simple steps from sign-up to a healthier harvest.</p>
+        </div>
+        <ol class="hp-steps">
+          <li><h3>Create your account</h3><p>Register and choose English, हिन्दी or मराठी.</p></li>
+          <li><h3>Snap or search</h3><p>Upload a photo of the affected crop, or browse crop guides and schemes.</p></li>
+          <li><h3>Get clear guidance</h3><p>Receive a diagnosis with practical next steps for your field.</p></li>
+          <li><h3>Connect and grow</h3><p>Ask the community, find vendors and track your activity on the dashboard.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="hp-section">
+      <div class="hp-wrap">
+        <div class="hp-cta">
+          <!-- Optional background photo at /images/home/cta-field.jpg -->
+          <img src="/images/home/cta-field.jpg" alt="" aria-hidden="true" loading="lazy" onerror="this.remove()">
+          <div class="hp-cta-in">
+            <h2>Bring better answers to your farm</h2>
+            <p>Create your account and start with a crop diagnosis, a scheme search or a question to the community.</p>
+            <div class="hp-btns">
+              <a href="/register.html" class="btn btn-accent" data-cta="start">Create account</a>
+              <a href="/login.html" class="btn btn-ghost" data-guest>Login</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="hp-footer">
+    <div class="hp-wrap">
+      <div class="hp-foot-grid">
+        <div>
+          <a href="/" class="hp-logo">
+            <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path d="M16 28V15" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M16 17c0-5 3.500-8 9-8 0 5-3.500 8-9 8z" fill="#D9A441"/><path d="M16 20c0-4-3-6.500-8-6.500 0 4.500 3 6.500 8 6.500z" fill="#E5F0E5"/></svg>
+            <span>ShetiBook</span>
+          </a>
+          <p>Crop care, government schemes and a farming community, built for Indian farmers.</p>
+          <div class="lang-switcher">
+            <button type="button" class="lang-btn" data-lang="en">EN</button>
+            <button type="button" class="lang-btn" data-lang="hi">&#2361;&#2367;</button>
+            <button type="button" class="lang-btn" data-lang="mr">&#2350;&#2352;</button>
+          </div>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="/diagnose.html" data-i18n="nav_diagnose">Diagnose</a></li>
+            <li><a href="/crops.html" data-i18n="nav_crops">Crops</a></li>
+            <li><a href="/community.html" data-i18n="nav_community">Community</a></li>
+            <li><a href="/schemes.html" data-i18n="nav_schemes">Schemes</a></li>
+            <li><a href="/vendors.html" data-i18n="nav_vendors">Vendors</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Account</h4>
+          <ul>
+            <li data-guest><a href="/login.html">Login</a></li>
+            <li data-guest><a href="/register.html">Register</a></li>
+            <li data-user hidden><a href="/dashboard.html" data-i18n="nav_dashboard">Dashboard</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="hp-copy">&copy; <span id="yr">2026</span> ShetiBook. All rights reserved.</div>
     </div>
-  </section>
+  </footer>
 
-  <section class="section container">
-    <h2 class="section-title" data-i18n="tagline">Digital Farming Assistant</h2>
-    <p class="section-subtitle">Everything a farmer needs in one place</p>
-    <div class="grid grid-4">
-      <div class="card card-glass">
-        <div class="card-icon">🔬</div>
-        <h3 data-i18n="feature_diagnose">Disease Detection</h3>
-        <p data-i18n="feature_diagnose_desc">Upload a photo or describe symptoms to identify crop diseases instantly.</p>
-      </div>
-      <div class="card card-glass">
-        <div class="card-icon" style="background:linear-gradient(135deg,#d4a373,#e9c46a)">📚</div>
-        <h3 data-i18n="feature_crops">Crop Encyclopedia</h3>
-        <p data-i18n="feature_crops_desc">Complete information about crops, growing seasons, and best practices.</p>
-      </div>
-      <div class="card card-glass">
-        <div class="card-icon" style="background:linear-gradient(135deg,#264653,#2a9d8f)">👥</div>
-        <h3 data-i18n="feature_community">Farmer Community</h3>
-        <p data-i18n="feature_community_desc">Connect with other farmers, share tips, and learn from experiences.</p>
-      </div>
-      <div class="card card-glass">
-        <div class="card-icon" style="background:linear-gradient(135deg,#e76f51,#f4a261)">💰</div>
-        <h3 data-i18n="feature_schemes">Financial Schemes</h3>
-        <p data-i18n="feature_schemes_desc">Explore government schemes, subsidies, and financial assistance programs.</p>
-      </div>
-    </div>
-  </section>
-
-  <footer class="footer"><p data-i18n="footer_text">© 2024 ShetiBook. Empowering Indian Farmers with Technology.</p></footer>
   <script src="/js/i18n.js"></script><script src="/js/app.js"></script><script src="/js/chatbot.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      document.getElementById('yr').textContent = new Date().getFullYear();
+
+      /* Auth state: swap Login/Register for Dashboard/Logout when signed in */
+      try {
+        const user = typeof checkAuth === 'function' ? await checkAuth() : null;
+        if (user) {
+          document.querySelectorAll('[data-guest]').forEach(el => el.hidden = true);
+          document.querySelectorAll('[data-user]').forEach(el => el.hidden = false);
+          document.querySelectorAll('[data-cta="start"]').forEach(el => { el.href = '/dashboard.html'; });
+        }
+      } catch (e) { /* stay in guest view */ }
+    });
+  </script>
 </body>
 </html>

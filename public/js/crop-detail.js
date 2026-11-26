@@ -12,6 +12,23 @@ document.addEventListener('DOMContentLoaded', () => {
     } catch { document.getElementById('crop-detail').innerHTML = '<p>Failed to load</p>'; }
   }
 
+  // Extra information from /js/crop-info.js (shown only if the crop has an entry)
+  function renderExtra(cropName) {
+    const info = (typeof cropExtraInfo !== 'undefined') ? cropExtraInfo[cropName] : null;
+    if (!info) return '';
+    const facts = Object.entries(info.facts || {}).map(([k, v]) =>
+      `<div class="crop-fact"><span>${k}</span>${v}</div>`).join('');
+    const tips = (info.tips || []).map(x => `<li>${x}</li>`).join('');
+    return `
+      <div class="crop-extra">
+        <h2>Growing Guide</h2>
+        <div class="crop-facts">${facts}</div>
+        ${info.pests ? `<h2>Common Pests</h2><p class="crop-pests">${info.pests}</p>` : ''}
+        ${tips ? `<h2>Farming Tips</h2><ul class="crop-tips">${tips}</ul>` : ''}
+        <p class="crop-note">General guidance for India. Dates, doses and varieties vary by region, so please confirm with your local Krishi Vigyan Kendra (KVK) or agriculture officer.</p>
+      </div>`;
+  }
+
   function renderDetail(crop) {
     const container = document.getElementById('crop-detail');
     if (!container) return;
@@ -20,7 +37,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.title = `${n} - ShetiBook`;
     container.innerHTML = `
       <div class="crop-detail-header">
-        <div class="crop-detail-img">${getCropEmoji(crop.name)}</div>
+        <div class="crop-detail-img">${getCropEmoji(crop.name)}<img src="/images/crops/${crop.name.toLowerCase()}.jpg" alt="${crop.name}" onerror="this.remove()"></div>
         <div style="flex:1">
           <h1 style="font-size:2rem;margin-bottom:.5rem">${n}</h1>
           <span class="category-tag" style="font-size:.85rem">${crop.category}</span>
@@ -32,6 +49,7 @@ document.addEventListener('DOMContentLoaded', () => {
         <tr><td>🏔 ${t('soil_type')}</td><td>${crop.soil_type}</td></tr>
         <tr><td>💧 ${t('water_needs')}</td><td>${crop.water_needs}</td></tr>
       </table>
+      ${renderExtra(crop.name)}
       <h2 style="margin:2rem 0 1rem">🦠 ${t('common_diseases')}</h2>
       <div class="disease-list">${crop.diseases && crop.diseases.length ? crop.diseases.map(d => `
         <div class="card disease-item" style="margin-bottom:1rem;border-left:4px solid var(--danger)">

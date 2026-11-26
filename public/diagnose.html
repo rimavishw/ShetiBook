@@ -2,14 +2,21 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <meta name="theme-color" content="#174C35">
   <title>Diagnose Disease - ShetiBook</title>
-  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/master.css">
 </head>
-<body>
-  <nav class="navbar">
-    <a href="/" class="nav-logo">🌱 <span>ShetiBook</span></a>
-    <button class="mobile-toggle">☰</button>
-    <div class="nav-links">
+<body class="page-diagnose">
+  <nav class="navbar" aria-label="Main navigation">
+    <a href="/" class="nav-logo" aria-label="ShetiBook home">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg>
+      <span>ShetiBook</span>
+    </a>
+    <button class="mobile-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+      <svg class="icon-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <svg class="icon-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <div class="nav-links" id="nav-links">
       <a href="/" data-i18n="nav_home">Home</a>
       <a href="/diagnose.html" class="active" data-i18n="nav_diagnose">Diagnose</a>
       <a href="/crops.html" data-i18n="nav_crops">Crops</a>
@@ -19,59 +26,82 @@
       <a href="/dashboard.html" class="auth-only" data-i18n="nav_dashboard">Dashboard</a>
       <a href="/login.html" class="guest-only btn btn-outline btn-sm" data-i18n="nav_login">Login</a>
       <a href="/register.html" class="guest-only btn btn-primary btn-sm" data-i18n="nav_register">Register</a>
-      <button class="logout-btn auth-only btn btn-sm" style="color:var(--danger)" data-i18n="nav_logout">Logout</button>
+      <button type="button" class="logout-btn auth-only btn btn-sm" data-i18n="nav_logout">Logout</button>
       <div class="lang-switcher">
-        <button class="lang-btn" data-lang="en">EN</button>
-        <button class="lang-btn" data-lang="hi">हि</button>
-        <button class="lang-btn" data-lang="mr">मर</button>
+        <button type="button" class="lang-btn" data-lang="en">EN</button>
+        <button type="button" class="lang-btn" data-lang="hi">&#2361;&#2367;</button>
+        <button type="button" class="lang-btn" data-lang="mr">&#2350;&#2352;</button>
       </div>
     </div>
   </nav>
-  
+  <div class="nav-backdrop" aria-hidden="true"></div>
+
   <div class="page-content container">
     <div class="section-title" data-i18n="diagnose_title">Crop Disease Diagnosis</div>
     <div class="section-subtitle" data-i18n="diagnose_subtitle">Describe symptoms, upload photo, or use voice input</div>
-    
-    <div class="grid grid-2">
-      <div class="card">
+
+    <div class="grid grid-2 diagnose-layout">
+      <div class="card form-card">
         <form id="diagnose-form">
           <div class="form-group">
-            <label data-i18n="upload_photo">Upload Crop Photo</label>
+            <div class="field-head">
+              <span class="chip" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg></span>
+              <label for="crop-image" data-i18n="upload_photo">Upload Crop Photo</label>
+            </div>
             <div class="diagnose-area">
               <input type="file" id="crop-image" accept="image/*">
-              <div class="icon">📸</div>
-              <p data-i18n="upload_hint">Drag & drop or click to upload (JPG, PNG)</p>
+              <div class="icon" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M12 13v8"/><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="m8 17 4-4 4 4"/></svg></div>
+              <p data-i18n="upload_hint">Drag &amp; drop or click to upload (JPG, PNG)</p>
             </div>
             <div id="image-preview" class="preview-container" style="display:none"></div>
           </div>
-          
-          <div class="form-group" style="position:relative">
-            <label data-i18n="describe_symptoms">Describe the symptoms you see...</label>
-            <textarea id="symptoms-input" class="form-control" rows="4" required data-i18n="describe_symptoms"></textarea>
-            <button type="button" id="voice-btn" class="voice-btn" style="position:absolute;bottom:10px;right:10px;width:40px;height:40px;font-size:1.2rem" title="Voice Input">🎤</button>
+
+          <div class="form-group">
+            <div class="field-head">
+              <span class="chip" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></span>
+              <label for="symptoms-input" data-i18n="describe_symptoms">Describe the symptoms you see...</label>
+            </div>
+            <div class="symptom-field">
+              <textarea id="symptoms-input" class="form-control" rows="4" required data-i18n="describe_symptoms"></textarea>
+              <div class="symptom-toolbar">
+                <button type="button" id="voice-btn" class="voice-btn" title="Voice Input" aria-label="Voice Input">
+                  <svg class="ico ico-mic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+                  <svg class="ico ico-stop" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="5" y="5" rx="2"/></svg>
+                </button>
+                <span class="voice-hint" data-i18n="voice_hint">Click mic to speak</span>
+              </div>
+            </div>
           </div>
-          <div style="text-align:right;margin-bottom:1.5rem">
-            <span style="font-size:.8rem;color:var(--text-muted)" data-i18n="voice_hint">Click mic to speak</span>
-          </div>
-          
-          <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;font-size:1.1rem;padding:14px">
-            🔬 <span data-i18n="analyze_btn">Analyze Disease</span>
+
+          <button type="submit" class="btn btn-primary analyze-btn">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18h8"/><path d="M3 22h18"/><path d="M14 22a7 7 0 1 0 0-14h-1"/><path d="M9 14h2"/><path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z"/><path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3"/></svg>
+            <span data-i18n="analyze_btn">Analyze Disease</span>
           </button>
         </form>
       </div>
-      
-      <div>
+
+      <div class="results-col">
         <div id="diagnosis-results">
-          <div class="card" style="text-align:center;padding:3rem 1rem;border:2px dashed rgba(255,255,255,.1);background:transparent;box-shadow:none">
-            <div style="font-size:4rem;margin-bottom:1rem;opacity:0.5">🌱</div>
-            <h3 style="color:var(--text-muted)">Results will appear here</h3>
-            <p style="font-size:.9rem;color:var(--text-muted);margin-top:.5rem">Upload a photo and describe symptoms to get a diagnosis.</p>
+          <div class="card results-empty">
+            <span class="sprig tl" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></span>
+            <span class="sprig br" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></span>
+            <svg class="art" viewBox="0 0 160 160" aria-hidden="true">
+              <circle cx="80" cy="80" r="76" fill="#E5F0E5"/>
+              <circle cx="80" cy="80" r="58" fill="#FFFFFF" stroke="#CBD9CB" stroke-width="1"/>
+              <circle cx="80" cy="80" r="76" fill="none" stroke="#CBD9CB" stroke-width="1" stroke-dasharray="3 6"/>
+              <g transform="translate(47.6 47.6) scale(2.7)" fill="none" stroke="#278052" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/>
+              </g>
+              <circle cx="132" cy="46" r="5" fill="#D9A441"/>
+            </svg>
+            <h3>Results will appear here</h3>
+            <p>Upload a photo and describe symptoms to get a diagnosis.</p>
           </div>
         </div>
       </div>
     </div>
   </div>
-  
+
   <script src="/js/i18n.js"></script><script src="/js/app.js"></script><script src="/js/diagnose.js"></script><script src="/js/chatbot.js"></script>
 </body>
 </html>

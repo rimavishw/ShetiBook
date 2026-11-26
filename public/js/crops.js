@@ -17,7 +17,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!crops.length) { grid.innerHTML = '<p style="text-align:center;color:var(--text-muted)">No crops found</p>'; return; }
     grid.innerHTML = crops.map(c => `
       <div class="card crop-card" onclick="window.location.href='/crop-detail.html?id=${c.id}'">
-        <div class="crop-img">${getCropEmoji(c.name)}</div>
+        <div class="crop-img">${getCropEmoji(c.name)}<img src="/images/crops/${c.name.toLowerCase()}.jpg" alt="${c.name}" loading="lazy" onerror="this.remove()"></div>
         <div class="crop-card-content">
           <span class="category-tag">${c.category}</span>
           <h3>${getLocalizedField(c, 'name')}</h3>

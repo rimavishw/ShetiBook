@@ -175,10 +175,7 @@ function toggleChatVoice() {
 
 // ---- BUILD UI ----
 function buildChatbotUI() {
-  // Inject CSS
-  const link = document.createElement('link');
-  link.rel = 'stylesheet'; link.href = '/css/chatbot.css';
-  document.head.appendChild(link);
+  // Styles for this widget live in /css/master.css
 
   // Toggle Button
   const toggleBtn = document.createElement('button');
